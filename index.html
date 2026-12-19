@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de presupuesto familiar</title>
+  <meta name="description" content="Calculadora de presupuesto mensual en pesos mexicanos: ingresos, gastos por categoría, balance y ahorro.">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__barra">
+      <img src="img/icono.svg" width="44" height="44" alt="" class="cabecera__icono">
+      <div>
+        <h1>Calculadora de presupuesto familiar</h1>
+        <p class="cabecera__sub">Planea tu mes en pesos mexicanos (MXN). Nada se guarda ni se envía.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal" tabindex="-1">
+    <form id="form-presupuesto" class="panel" novalidate aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">Tus datos del mes</h2>
+      <p class="ayuda" id="ayuda-formato">Escribe montos en pesos, por ejemplo <strong>12500</strong> o <strong>12,500.50</strong>. Deja en blanco las categorías que no uses.</p>
+
+      <div class="campo campo--ingreso">
+        <label for="ingreso">Ingreso mensual total</label>
+        <div class="campo__control">
+          <span class="campo__moneda" aria-hidden="true">$</span>
+          <input type="text" id="ingreso" name="ingreso" inputmode="decimal" autocomplete="off" placeholder="0.00" required aria-describedby="ayuda-formato error-ingreso">
+          <span class="campo__sufijo" aria-hidden="true">MXN</span>
+        </div>
+        <p class="campo__error" id="error-ingreso"></p>
+      </div>
+
+      <fieldset class="gastos">
+        <legend>Gastos mensuales por categoría</legend>
+        <div class="gastos__lista" id="lista-gastos">
+          <!-- Las filas de categorías se generan desde script.js -->
+        </div>
+        <button type="button" class="boton boton--texto" id="agregar-categoria" aria-controls="lista-gastos">+ Agregar otra categoría</button>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="submit" class="boton boton--primario">Calcular presupuesto</button>
+        <button type="reset" class="boton boton--secundario" id="reiniciar">Reiniciar</button>
+      </div>
+    </form>
+
+    <section class="panel resultados" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultado</h2>
+
+      <p id="anuncio" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+      <div id="estado-vacio" class="vacio">
+        <p>Escribe tus ingresos y gastos, y presiona <strong>Calcular presupuesto</strong> para ver tu balance.</p>
+      </div>
+
+      <div id="resultado" hidden>
+        <dl class="cifras">
+          <div class="cifra">
+            <dt>Ingresos</dt>
+            <dd id="res-ingresos">$0.00</dd>
+          </div>
+          <div class="cifra">
+            <dt>Gastos</dt>
+            <dd id="res-gastos">$0.00</dd>
+          </div>
+          <div class="cifra cifra--balance" id="caja-balance">
+            <dt>Balance</dt>
+            <dd id="res-balance">$0.00</dd>
+          </div>
+          <div class="cifra">
+            <dt>Ahorro sobre ingresos</dt>
+            <dd id="res-tasa">0 %</dd>
+          </div>
+        </dl>
+
+        <p id="res-explicacion" class="explicacion"></p>
+
+        <figure class="barra" aria-labelledby="barra-titulo">
+          <figcaption id="barra-titulo">Distribución del ingreso</figcaption>
+          <div class="barra__pista" id="barra-pista" role="img" aria-label="Sin datos">
+            <div class="barra__segmento" id="barra-gastos"></div>
+          </div>
+          <ul class="barra__leyenda">
+            <li><span class="muestra muestra--gastos" aria-hidden="true"></span>Gastos: <span id="leyenda-gastos">0 %</span></li>
+            <li><span class="muestra muestra--ahorro" aria-hidden="true"></span>Disponible para ahorrar: <span id="leyenda-ahorro">0 %</span></li>
+          </ul>
+        </figure>
+
+        <h3>Gastos por categoría</h3>
+        <table class="tabla" id="tabla-categorias">
+          <caption class="sr-only">Gastos agrupados por categoría, monto y porcentaje del gasto total</caption>
+          <thead>
+            <tr>
+              <th scope="col">Categoría</th>
+              <th scope="col" class="num">Monto</th>
+              <th scope="col" class="num">% del gasto</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-cuerpo"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td class="num" id="tabla-total">$0.00</td>
+              <td class="num" id="tabla-total-pct">100 %</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto de aprendizaje de la Academia Iquiti · Los montos se calculan solo en tu navegador y se borran al recargar o reiniciar.</p>
+    </div>
+  </footer>
+
+  <script src="calculo.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
