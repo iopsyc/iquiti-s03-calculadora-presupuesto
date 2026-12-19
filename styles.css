@@ -72,6 +72,7 @@ p { margin: 0 0 1rem; }
 }
 
 .panel {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
@@ -129,7 +130,7 @@ p { margin: 0 0 1rem; }
 .campo__error:empty { display: none; }
 
 /* Gastos */
-.gastos { border: 0; padding: 0; margin: 1.25rem 0 0; }
+.gastos { border: 0; padding: 0; margin: 1.25rem 0 0; min-width: 0; }
 .gastos legend { font-weight: 700; font-size: 1.1rem; color: var(--verde); padding: 0; margin-bottom: 0.6rem; }
 
 .gasto {

@@ -48,11 +48,11 @@
       nombreInput.className = "gasto__nombre";
       nombreInput.maxLength = 30;
       nombreInput.autocomplete = "off";
-      nombreInput.value = nombre;
+      nombreInput.placeholder = nombre;
       nombreInput.id = id + "-nombre";
       nombreInput.setAttribute("aria-label", "Nombre de la categoría adicional");
       etiqueta.htmlFor = id;
-      etiqueta.appendChild(nombreInput);
+      etiqueta.textContent = "Nombre de la categoría adicional";
       etiqueta.classList.add("sr-only");
       fila.appendChild(nombreInput);
     } else {
